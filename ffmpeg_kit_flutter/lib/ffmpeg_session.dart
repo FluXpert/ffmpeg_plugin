@@ -19,6 +19,8 @@
 
 import 'package:ffmpeg_kit_flutter_platform_interface/ffmpeg_kit_flutter_platform_interface.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
+
 
 import 'abstract_session.dart';
 import 'ffmpeg_kit_config.dart';
@@ -77,7 +79,7 @@ class FFmpegSession extends AbstractSession {
         }
       });
     } on PlatformException catch (e, stack) {
-      print("Plugin getAllStatistics error: ${e.message}");
+      debugPrint("Plugin getAllStatistics error: ${e.message}");
       return Future.error("getAllStatistics failed.", stack);
     }
   }
@@ -101,7 +103,7 @@ class FFmpegSession extends AbstractSession {
         }
       });
     } on PlatformException catch (e, stack) {
-      print("Plugin getStatistics error: ${e.message}");
+      debugPrint("Plugin getStatistics error: ${e.message}");
       return Future.error("getStatistics failed.", stack);
     }
   }

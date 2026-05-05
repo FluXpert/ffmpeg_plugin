@@ -19,6 +19,8 @@
 
 import 'package:ffmpeg_kit_flutter_platform_interface/ffmpeg_kit_flutter_platform_interface.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
+
 
 import 'ffmpeg_kit_config.dart';
 import 'ffprobe_session.dart';
@@ -211,7 +213,7 @@ class FFprobeKit {
         }
       });
     } on PlatformException catch (e, stack) {
-      print("Plugin listFFprobeSessions error: ${e.message}");
+      debugPrint("Plugin listFFprobeSessions error: ${e.message}");
       return Future.error("listFFprobeSessions failed.", stack);
     }
   }
@@ -231,7 +233,7 @@ class FFprobeKit {
         }
       });
     } on PlatformException catch (e, stack) {
-      print("Plugin listMediaInformationSessions error: ${e.message}");
+      debugPrint("Plugin listMediaInformationSessions error: ${e.message}");
       return Future.error("listMediaInformationSessions failed.", stack);
     }
   }

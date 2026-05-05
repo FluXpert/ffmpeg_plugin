@@ -19,6 +19,8 @@
 
 import 'package:ffmpeg_kit_flutter_platform_interface/ffmpeg_kit_flutter_platform_interface.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
+
 
 import 'ffmpeg_kit_config.dart';
 
@@ -32,7 +34,7 @@ class ArchDetect {
       await FFmpegKitConfig.init();
       return _platform.archDetectGetArch();
     } on PlatformException catch (e, stack) {
-      print("Plugin getArch error: ${e.message}");
+      debugPrint("Plugin getArch error: ${e.message}");
       return Future.error("getArch failed.", stack);
     }
   }

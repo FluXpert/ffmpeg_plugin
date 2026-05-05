@@ -19,6 +19,8 @@
 
 import 'package:ffmpeg_kit_flutter_platform_interface/ffmpeg_kit_flutter_platform_interface.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
+
 
 import 'ffmpeg_kit_config.dart';
 import 'media_information.dart';
@@ -41,7 +43,7 @@ class MediaInformationJsonParser {
         }
       });
     } on PlatformException catch (e, stack) {
-      print("Plugin from error: ${e.message}");
+      debugPrint("Plugin from error: ${e.message}");
       return Future.error("from failed.", stack);
     }
   }
@@ -54,7 +56,7 @@ class MediaInformationJsonParser {
           .mediaInformationJsonParserFromWithError(ffprobeJsonOutput)
           .then((properties) => MediaInformation(properties));
     } on PlatformException catch (e, stack) {
-      print("Plugin fromWithError error: ${e.message}");
+      debugPrint("Plugin fromWithError error: ${e.message}");
       return Future.error("fromWithError failed.", stack);
     }
   }

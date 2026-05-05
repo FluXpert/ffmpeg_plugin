@@ -19,6 +19,8 @@
 
 import 'package:ffmpeg_kit_flutter_platform_interface/ffmpeg_kit_flutter_platform_interface.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
+
 
 import 'ffmpeg_session.dart';
 import 'ffmpeg_session_complete_callback.dart';
@@ -63,7 +65,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigEnableRedirection();
     } on PlatformException catch (e, stack) {
-      print("Plugin enableRedirection error: ${e.message}");
+      debugPrint("Plugin enableRedirection error: ${e.message}");
       return Future.error("enableRedirection failed.", stack);
     }
   }
@@ -78,7 +80,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigDisableRedirection();
     } on PlatformException catch (e, stack) {
-      print("Plugin disableRedirection error: ${e.message}");
+      debugPrint("Plugin disableRedirection error: ${e.message}");
       return Future.error("disableRedirection failed.", stack);
     }
   }
@@ -89,7 +91,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigSetFontconfigConfigurationPath(path);
     } on PlatformException catch (e, stack) {
-      print("Plugin setFontconfigConfigurationPath error: ${e.message}");
+      debugPrint("Plugin setFontconfigConfigurationPath error: ${e.message}");
       return Future.error("setFontconfigConfigurationPath failed.", stack);
     }
   }
@@ -104,7 +106,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigSetFontDirectory(path, mapping);
     } on PlatformException catch (e, stack) {
-      print("Plugin setFontDirectory error: ${e.message}");
+      debugPrint("Plugin setFontDirectory error: ${e.message}");
       return Future.error("setFontDirectory failed.", stack);
     }
   }
@@ -122,7 +124,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigSetFontDirectoryList(fontDirectoryList, mapping);
     } on PlatformException catch (e, stack) {
-      print("Plugin setFontDirectoryList error: ${e.message}");
+      debugPrint("Plugin setFontDirectoryList error: ${e.message}");
       return Future.error("setFontDirectoryList failed.", stack);
     }
   }
@@ -135,7 +137,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigRegisterNewFFmpegPipe();
     } on PlatformException catch (e, stack) {
-      print("Plugin registerNewFFmpegPipe error: ${e.message}");
+      debugPrint("Plugin registerNewFFmpegPipe error: ${e.message}");
       return Future.error("registerNewFFmpegPipe failed.", stack);
     }
   }
@@ -146,7 +148,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigCloseFFmpegPipe(ffmpegPipePath);
     } on PlatformException catch (e, stack) {
-      print("Plugin closeFFmpegPipe error: ${e.message}");
+      debugPrint("Plugin closeFFmpegPipe error: ${e.message}");
       return Future.error("closeFFmpegPipe failed.", stack);
     }
   }
@@ -157,7 +159,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigGetFFmpegVersion();
     } on PlatformException catch (e, stack) {
-      print("Plugin getFFmpegVersion error: ${e.message}");
+      debugPrint("Plugin getFFmpegVersion error: ${e.message}");
       return Future.error("getFFmpegVersion failed.", stack);
     }
   }
@@ -177,7 +179,7 @@ class FFmpegKitConfig {
         }
       });
     } on PlatformException catch (e, stack) {
-      print("Plugin isLTSBuild error: ${e.message}");
+      debugPrint("Plugin isLTSBuild error: ${e.message}");
       return Future.error("isLTSBuild failed.", stack);
     }
   }
@@ -188,7 +190,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigGetBuildDate();
     } on PlatformException catch (e, stack) {
-      print("Plugin getBuildDate error: ${e.message}");
+      debugPrint("Plugin getBuildDate error: ${e.message}");
       return Future.error("getBuildDate failed.", stack);
     }
   }
@@ -199,7 +201,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigSetEnvironmentVariable(name, value);
     } on PlatformException catch (e, stack) {
-      print("Plugin setEnvironmentVariable error: ${e.message}");
+      debugPrint("Plugin setEnvironmentVariable error: ${e.message}");
       return Future.error("setEnvironmentVariable failed.", stack);
     }
   }
@@ -211,7 +213,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigIgnoreSignal(signal.index);
     } on PlatformException catch (e, stack) {
-      print("Plugin ignoreSignal error: ${e.message}");
+      debugPrint("Plugin ignoreSignal error: ${e.message}");
       return Future.error("ignoreSignal failed.", stack);
     }
   }
@@ -222,7 +224,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigFFmpegExecute(ffmpegSession.getSessionId());
     } on PlatformException catch (e, stack) {
-      print("Plugin ffmpegExecute error: ${e.message}");
+      debugPrint("Plugin ffmpegExecute error: ${e.message}");
       return Future.error("ffmpegExecute failed.", stack);
     }
   }
@@ -233,7 +235,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigFFprobeExecute(ffprobeSession.getSessionId());
     } on PlatformException catch (e, stack) {
-      print("Plugin ffprobeExecute error: ${e.message}");
+      debugPrint("Plugin ffprobeExecute error: ${e.message}");
       return Future.error("ffprobeExecute failed.", stack);
     }
   }
@@ -247,7 +249,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigGetMediaInformationExecute(mediaInformationSession.getSessionId(), waitTimeout);
     } on PlatformException catch (e, stack) {
-      print("Plugin getMediaInformationExecute error: ${e.message}");
+      debugPrint("Plugin getMediaInformationExecute error: ${e.message}");
       return Future.error("getMediaInformationExecute failed.", stack);
     }
   }
@@ -261,7 +263,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigAsyncFFmpegExecute(ffmpegSession.getSessionId());
     } on PlatformException catch (e, stack) {
-      print("Plugin asyncFFmpegExecute error: ${e.message}");
+      debugPrint("Plugin asyncFFmpegExecute error: ${e.message}");
       return Future.error("asyncFFmpegExecute failed.", stack);
     }
   }
@@ -275,7 +277,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigAsyncFFprobeExecute(ffprobeSession.getSessionId());
     } on PlatformException catch (e, stack) {
-      print("Plugin asyncFFprobeExecute error: ${e.message}");
+      debugPrint("Plugin asyncFFprobeExecute error: ${e.message}");
       return Future.error("asyncFFprobeExecute failed.", stack);
     }
   }
@@ -295,7 +297,7 @@ class FFmpegKitConfig {
         waitTimeout,
       );
     } on PlatformException catch (e, stack) {
-      print("Plugin asyncGetMediaInformationExecute error: ${e.message}");
+      debugPrint("Plugin asyncGetMediaInformationExecute error: ${e.message}");
       return Future.error("asyncGetMediaInformationExecute failed.", stack);
     }
   }
@@ -356,7 +358,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigSetLogLevel(logLevel);
     } on PlatformException catch (e, stack) {
-      print("Plugin setLogLevel error: ${e.message}");
+      debugPrint("Plugin setLogLevel error: ${e.message}");
       return Future.error("setLogLevel failed.", stack);
     }
   }
@@ -372,7 +374,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigGetSafParameter(uriString, "r");
     } on PlatformException catch (e, stack) {
-      print("Plugin getSafParameterForRead error: ${e.message}");
+      debugPrint("Plugin getSafParameterForRead error: ${e.message}");
       return Future.error("getSafParameterForRead failed.", stack);
     }
   }
@@ -388,7 +390,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigGetSafParameter(uriString, "w");
     } on PlatformException catch (e, stack) {
-      print("Plugin getSafParameterForWrite error: ${e.message}");
+      debugPrint("Plugin getSafParameterForWrite error: ${e.message}");
       return Future.error("getSafParameterForWrite failed.", stack);
     }
   }
@@ -404,7 +406,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigGetSafParameter(uriString, openMode);
     } on PlatformException catch (e, stack) {
-      print("Plugin getSafParameter error: ${e.message}");
+      debugPrint("Plugin getSafParameter error: ${e.message}");
       return Future.error("getSafParameter failed.", stack);
     }
   }
@@ -415,7 +417,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigGetSessionHistorySize();
     } on PlatformException catch (e, stack) {
-      print("Plugin getSessionHistorySize error: ${e.message}");
+      debugPrint("Plugin getSessionHistorySize error: ${e.message}");
       return Future.error("getSessionHistorySize failed.", stack);
     }
   }
@@ -426,7 +428,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigSetSessionHistorySize(sessionHistorySize);
     } on PlatformException catch (e, stack) {
-      print("Plugin setSessionHistorySize error: ${e.message}");
+      debugPrint("Plugin setSessionHistorySize error: ${e.message}");
       return Future.error("setSessionHistorySize failed.", stack);
     }
   }
@@ -437,7 +439,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigGetSession(sessionId).then(FFmpegKitFactory.mapToNullableSession);
     } on PlatformException catch (e, stack) {
-      print("Plugin getSession error: ${e.message}");
+      debugPrint("Plugin getSession error: ${e.message}");
       return Future.error("getSession failed.", stack);
     }
   }
@@ -448,7 +450,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigGetLastSession().then(FFmpegKitFactory.mapToNullableSession);
     } on PlatformException catch (e, stack) {
-      print("Plugin getLastSession error: ${e.message}");
+      debugPrint("Plugin getLastSession error: ${e.message}");
       return Future.error("getLastSession failed.", stack);
     }
   }
@@ -459,7 +461,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigGetLastCompletedSession().then(FFmpegKitFactory.mapToNullableSession);
     } on PlatformException catch (e, stack) {
-      print("Plugin getLastCompletedSession error: ${e.message}");
+      debugPrint("Plugin getLastCompletedSession error: ${e.message}");
       return Future.error("getLastCompletedSession failed.", stack);
     }
   }
@@ -478,7 +480,7 @@ class FFmpegKitConfig {
         }
       });
     } on PlatformException catch (e, stack) {
-      print("Plugin getSessions error: ${e.message}");
+      debugPrint("Plugin getSessions error: ${e.message}");
       return Future.error("getSessions failed.", stack);
     }
   }
@@ -490,7 +492,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.clearSessions();
     } on PlatformException catch (e, stack) {
-      print("Plugin clearSessions error: ${e.message}");
+      debugPrint("Plugin clearSessions error: ${e.message}");
       return Future.error("clearSessions failed.", stack);
     }
   }
@@ -510,7 +512,7 @@ class FFmpegKitConfig {
         }
       });
     } on PlatformException catch (e, stack) {
-      print("Plugin getFFmpegSessions error: ${e.message}");
+      debugPrint("Plugin getFFmpegSessions error: ${e.message}");
       return Future.error("getFFmpegSessions failed.", stack);
     }
   }
@@ -530,7 +532,7 @@ class FFmpegKitConfig {
         }
       });
     } on PlatformException catch (e, stack) {
-      print("Plugin getFFprobeSessions error: ${e.message}");
+      debugPrint("Plugin getFFprobeSessions error: ${e.message}");
       return Future.error("getFFprobeSessions failed.", stack);
     }
   }
@@ -550,7 +552,7 @@ class FFmpegKitConfig {
         }
       });
     } on PlatformException catch (e, stack) {
-      print("Plugin getMediaInformationSessions error: ${e.message}");
+      debugPrint("Plugin getMediaInformationSessions error: ${e.message}");
       return Future.error("getMediaInformationSessions failed.", stack);
     }
   }
@@ -569,7 +571,7 @@ class FFmpegKitConfig {
         }
       });
     } on PlatformException catch (e, stack) {
-      print("Plugin getSessionsByState error: ${e.message}");
+      debugPrint("Plugin getSessionsByState error: ${e.message}");
       return Future.error("getSessionsByState failed.", stack);
     }
   }
@@ -589,7 +591,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigMessagesInTransmit(sessionId);
     } on PlatformException catch (e, stack) {
-      print("Plugin messagesInTransmit error: ${e.message}");
+      debugPrint("Plugin messagesInTransmit error: ${e.message}");
       return Future.error("messagesInTransmit failed.", stack);
     }
   }
@@ -687,7 +689,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigEnableLogs();
     } on PlatformException catch (e, stack) {
-      print("Plugin enableLogs error: ${e.message}");
+      debugPrint("Plugin enableLogs error: ${e.message}");
       return Future.error("enableLogs failed.", stack);
     }
   }
@@ -698,7 +700,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigDisableLogs();
     } on PlatformException catch (e, stack) {
-      print("Plugin disableLogs error: ${e.message}");
+      debugPrint("Plugin disableLogs error: ${e.message}");
       return Future.error("disableLogs failed.", stack);
     }
   }
@@ -709,7 +711,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigEnableStatistics();
     } on PlatformException catch (e, stack) {
-      print("Plugin enableStatistics error: ${e.message}");
+      debugPrint("Plugin enableStatistics error: ${e.message}");
       return Future.error("enableStatistics failed.", stack);
     }
   }
@@ -720,7 +722,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigDisableStatistics();
     } on PlatformException catch (e, stack) {
-      print("Plugin disableStatistics error: ${e.message}");
+      debugPrint("Plugin disableStatistics error: ${e.message}");
       return Future.error("disableStatistics failed.", stack);
     }
   }
@@ -731,7 +733,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigGetPlatform();
     } on PlatformException catch (e, stack) {
-      print("Plugin getPlatform error: ${e.message}");
+      debugPrint("Plugin getPlatform error: ${e.message}");
       return Future.error("getPlatform failed.", stack);
     }
   }
@@ -742,7 +744,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigWriteToPipe(inputPath, pipePath);
     } on PlatformException catch (e, stack) {
-      print("Plugin writeToPipe error: ${e.message}");
+      debugPrint("Plugin writeToPipe error: ${e.message}");
       return Future.error("writeToPipe failed.", stack);
     }
   }
@@ -758,7 +760,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigSelectDocumentForRead(type, extraTypes);
     } on PlatformException catch (e, stack) {
-      print("Plugin selectDocumentForRead error: ${e.message}");
+      debugPrint("Plugin selectDocumentForRead error: ${e.message}");
       return Future.error("selectDocumentForRead failed.", stack);
     }
   }
@@ -778,7 +780,7 @@ class FFmpegKitConfig {
       await init();
       return _platform.ffmpegKitConfigSelectDocumentForWrite(title, type, extraTypes);
     } on PlatformException catch (e, stack) {
-      print("Plugin selectDocumentForWrite error: ${e.message}");
+      debugPrint("Plugin selectDocumentForWrite error: ${e.message}");
       return Future.error("selectDocumentForWrite failed.", stack);
     }
   }

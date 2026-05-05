@@ -21,6 +21,8 @@ import 'dart:io';
 
 import 'package:ffmpeg_kit_flutter_platform_interface/ffmpeg_kit_flutter_platform_interface.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
+
 
 import '../arch_detect.dart';
 import '../ffmpeg_kit_config.dart';
@@ -77,7 +79,7 @@ class FFmpegKitInitializer {
   }
 
   void _onError(Object error) {
-    print('Event error: $error');
+    debugPrint('Event error: $error');
   }
 
   void _processLogCallbackEvent(Map<dynamic, dynamic> event) {
@@ -107,8 +109,8 @@ class FFmpegKitInitializer {
         // NOTIFY SESSION CALLBACK DEFINED
         logCallback(log);
       } on Exception catch (e, stack) {
-        print("Exception thrown inside session log callback. $e");
-        print(stack);
+        debugPrint("Exception thrown inside session log callback. $e");
+        debugPrint(stack.toString());
       }
     }
 
@@ -120,8 +122,8 @@ class FFmpegKitInitializer {
         // NOTIFY GLOBAL CALLBACK DEFINED
         globalLogCallbackFunction(log);
       } on Exception catch (e, stack) {
-        print("Exception thrown inside global log callback. $e");
-        print(stack);
+        debugPrint("Exception thrown inside global log callback. $e");
+        debugPrint(stack.toString());
       }
     }
 
@@ -181,8 +183,8 @@ class FFmpegKitInitializer {
         // NOTIFY SESSION CALLBACK DEFINED
         statisticsCallback(statistics);
       } on Exception catch (e, stack) {
-        print("Exception thrown inside session statistics callback. $e");
-        print(stack);
+        debugPrint("Exception thrown inside session statistics callback. $e");
+        debugPrint(stack.toString());
       }
     }
 
@@ -192,8 +194,8 @@ class FFmpegKitInitializer {
         // NOTIFY GLOBAL CALLBACK DEFINED
         globalStatisticsCallbackFunction(statistics);
       } on Exception catch (e, stack) {
-        print("Exception thrown inside global statistics callback. $e");
-        print(stack);
+        debugPrint("Exception thrown inside global statistics callback. $e");
+        debugPrint(stack.toString());
       }
     }
   }
@@ -212,8 +214,8 @@ class FFmpegKitInitializer {
               // NOTIFY SESSION CALLBACK DEFINED
               completeCallback(ffmpegSession);
             } on Exception catch (e, stack) {
-              print("Exception thrown inside session complete callback. $e");
-              print(stack);
+              debugPrint("Exception thrown inside session complete callback. $e");
+              debugPrint(stack.toString());
             }
           }
 
@@ -223,8 +225,8 @@ class FFmpegKitInitializer {
               // NOTIFY GLOBAL CALLBACK DEFINED
               globalFFmpegSessionCompleteCallback(ffmpegSession);
             } on Exception catch (e, stack) {
-              print("Exception thrown inside global complete callback. $e");
-              print(stack);
+              debugPrint("Exception thrown inside global complete callback. $e");
+              debugPrint(stack.toString());
             }
           }
         } else if (session.isFFprobe()) {
@@ -236,8 +238,8 @@ class FFmpegKitInitializer {
               // NOTIFY SESSION CALLBACK DEFINED
               completeCallback(ffprobeSession);
             } on Exception catch (e, stack) {
-              print("Exception thrown inside session complete callback. $e");
-              print(stack);
+              debugPrint("Exception thrown inside session complete callback. $e");
+              debugPrint(stack.toString());
             }
           }
 
@@ -247,8 +249,8 @@ class FFmpegKitInitializer {
               // NOTIFY GLOBAL CALLBACK DEFINED
               globalFFprobeSessionCompleteCallback(ffprobeSession);
             } on Exception catch (e, stack) {
-              print("Exception thrown inside global complete callback. $e");
-              print(stack);
+              debugPrint("Exception thrown inside global complete callback. $e");
+              debugPrint(stack.toString());
             }
           }
         } else if (session.isMediaInformation()) {
@@ -261,8 +263,8 @@ class FFmpegKitInitializer {
               // NOTIFY SESSION CALLBACK DEFINED
               completeCallback(mediaInformationSession);
             } on Exception catch (e, stack) {
-              print("Exception thrown inside session complete callback. $e");
-              print(stack);
+              debugPrint("Exception thrown inside session complete callback. $e");
+              debugPrint(stack.toString());
             }
           }
 
@@ -273,8 +275,8 @@ class FFmpegKitInitializer {
               // NOTIFY GLOBAL CALLBACK DEFINED
               globalMediaInformationSessionCompleteCallback(mediaInformationSession);
             } on Exception catch (e, stack) {
-              print("Exception thrown inside global complete callback. $e");
-              print(stack);
+              debugPrint("Exception thrown inside global complete callback. $e");
+              debugPrint(stack.toString());
             }
           }
         }
@@ -286,13 +288,13 @@ class FFmpegKitInitializer {
     try {
       return _platform.ffmpegKitFlutterInitializerGetLogLevel();
     } on PlatformException catch (e, stack) {
-      print("Plugin _getLogLevel error: ${e.message}");
+      debugPrint("Plugin _getLogLevel error: ${e.message}");
       return Future.error("_getLogLevel failed.", stack);
     }
   }
 
   Future<void> _initialize() async {
-    print("Loading ffmpeg-kit-flutter.");
+    debugPrint("Loading ffmpeg-kit-flutter.");
 
     _eventChannel.receiveBroadcastStream().listen(_onEvent, onError: _onError);
 
@@ -308,6 +310,6 @@ class FFmpegKitInitializer {
     final isLTSPostfix = (await FFmpegKitConfig.isLTSBuild()) ? "-lts" : "";
 
     final fullVersion = "$platform-$packageName-$arch-$version$isLTSPostfix";
-    print("Loaded ffmpeg-kit-flutter-$fullVersion.");
+    debugPrint("Loaded ffmpeg-kit-flutter-$fullVersion.");
   }
 }

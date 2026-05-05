@@ -19,6 +19,8 @@
 
 import 'package:ffmpeg_kit_flutter_platform_interface/ffmpeg_kit_flutter_platform_interface.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
+
 
 import 'ffmpeg_kit_config.dart';
 import 'ffmpeg_session.dart';
@@ -84,7 +86,7 @@ abstract class AbstractSession extends Session {
 
       return session;
     } on PlatformException catch (e, stack) {
-      print("Plugin createFFmpegSession error: ${e.message}");
+      debugPrint("Plugin createFFmpegSession error: ${e.message}");
       return Future.error("createFFmpegSession failed.", stack);
     }
   }
@@ -131,7 +133,7 @@ abstract class AbstractSession extends Session {
 
       return session;
     } on PlatformException catch (e, stack) {
-      print("Plugin createFFprobeSession error: ${e.message}");
+      debugPrint("Plugin createFFprobeSession error: ${e.message}");
       return Future.error("createFFprobeSession failed.", stack);
     }
   }
@@ -175,7 +177,7 @@ abstract class AbstractSession extends Session {
 
       return session;
     } on PlatformException catch (e, stack) {
-      print("Plugin createMediaInformationSession error: ${e.message}");
+      debugPrint("Plugin createMediaInformationSession error: ${e.message}");
       return Future.error("createMediaInformationSession failed.", stack);
     }
   }
@@ -223,7 +225,7 @@ abstract class AbstractSession extends Session {
     try {
       return _platform.abstractSessionGetEndTime(getSessionId()).then(FFmpegKitFactory.validDate);
     } on PlatformException catch (e, stack) {
-      print("Plugin getEndTime error: ${e.message}");
+      debugPrint("Plugin getEndTime error: ${e.message}");
       return Future.error("getEndTime failed.", stack);
     }
   }
@@ -235,7 +237,7 @@ abstract class AbstractSession extends Session {
     try {
       return _platform.abstractSessionGetDuration(getSessionId()).then((duration) => duration ?? 0);
     } on PlatformException catch (e, stack) {
-      print("Plugin getDuration error: ${e.message}");
+      debugPrint("Plugin getDuration error: ${e.message}");
       return Future.error("getDuration failed.", stack);
     }
   }
@@ -264,7 +266,7 @@ abstract class AbstractSession extends Session {
         }
       });
     } on PlatformException catch (e, stack) {
-      print("Plugin getAllLogs error: ${e.message}");
+      debugPrint("Plugin getAllLogs error: ${e.message}");
       return Future.error("getAllLogs failed.", stack);
     }
   }
@@ -285,7 +287,7 @@ abstract class AbstractSession extends Session {
         }
       });
     } on PlatformException catch (e, stack) {
-      print("Plugin getLogs error: ${e.message}");
+      debugPrint("Plugin getLogs error: ${e.message}");
       return Future.error("getLogs failed.", stack);
     }
   }
@@ -298,7 +300,7 @@ abstract class AbstractSession extends Session {
     try {
       return _platform.abstractSessionGetAllLogsAsString(getSessionId(), waitTimeout);
     } on PlatformException catch (e, stack) {
-      print("Plugin getAllLogsAsString error: ${e.message}");
+      debugPrint("Plugin getAllLogsAsString error: ${e.message}");
       return Future.error("getAllLogsAsString failed.", stack);
     }
   }
@@ -342,7 +344,7 @@ abstract class AbstractSession extends Session {
         }
       });
     } on PlatformException catch (e, stack) {
-      print("Plugin getState error: ${e.message}");
+      debugPrint("Plugin getState error: ${e.message}");
       return Future.error("getState failed.", stack);
     }
   }
@@ -361,7 +363,7 @@ abstract class AbstractSession extends Session {
         }
       });
     } on PlatformException catch (e, stack) {
-      print("Plugin getReturnCode error: ${e.message}");
+      debugPrint("Plugin getReturnCode error: ${e.message}");
       return Future.error("getReturnCode failed.", stack);
     }
   }
@@ -376,7 +378,7 @@ abstract class AbstractSession extends Session {
     try {
       return _platform.abstractSessionGetFailStackTrace(getSessionId());
     } on PlatformException catch (e, stack) {
-      print("Plugin getFailStackTrace error: ${e.message}");
+      debugPrint("Plugin getFailStackTrace error: ${e.message}");
       return Future.error("getFailStackTrace failed.", stack);
     }
   }
@@ -392,7 +394,7 @@ abstract class AbstractSession extends Session {
     try {
       return _platform.abstractSessionThereAreAsynchronousMessagesInTransmit(getSessionId());
     } on PlatformException catch (e, stack) {
-      print("Plugin thereAreAsynchronousMessagesInTransmit error: ${e.message}");
+      debugPrint("Plugin thereAreAsynchronousMessagesInTransmit error: ${e.message}");
       return Future.error("thereAreAsynchronousMessagesInTransmit failed.", stack);
     }
   }
@@ -421,7 +423,7 @@ abstract class AbstractSession extends Session {
         return _platform.ffmpegKitCancelSession(sessionId);
       }
     } on PlatformException catch (e, stack) {
-      print("Plugin cancel error: ${e.message}");
+      debugPrint("Plugin cancel error: ${e.message}");
       return Future.error("cancel failed.", stack);
     }
   }

@@ -19,6 +19,8 @@
 
 import 'package:ffmpeg_kit_flutter_platform_interface/ffmpeg_kit_flutter_platform_interface.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
+
 
 import 'ffmpeg_kit_config.dart';
 import 'ffmpeg_session.dart';
@@ -96,7 +98,7 @@ class FFmpegKit {
         return _platform.ffmpegKitCancelSession(sessionId);
       }
     } on PlatformException catch (e, stack) {
-      print("Plugin cancel error: ${e.message}");
+      debugPrint("Plugin cancel error: ${e.message}");
       return Future.error("cancel failed.", stack);
     }
   }
@@ -116,7 +118,7 @@ class FFmpegKit {
         }
       });
     } on PlatformException catch (e, stack) {
-      print("Plugin listSessions error: ${e.message}");
+      debugPrint("Plugin listSessions error: ${e.message}");
       return Future.error("listSessions failed.", stack);
     }
   }
