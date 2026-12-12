@@ -1,0 +1,7 @@
+# Generated files (build reports, Gradle caches, IDE and OS metadata)
+problems-report.html
+**/android/build/
+**/ios/build/
+.gradle/
+**/android/.settings/
+.DS_Store
